@@ -37,7 +37,6 @@ nvidia-nvtx==13.2.86
 opencv-python-headless==5.1.0.95
 packaging==26.3
 pillow==13.0.0
-pyglet==1.5.31  # 1.5.31 needed on Windows with Python 3.13+
 pyparsing==3.3.3
 python-dateutil==4.0.0
 setuptools==84.2.1

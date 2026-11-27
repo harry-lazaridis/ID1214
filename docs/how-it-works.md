@@ -66,7 +66,15 @@ The `venv/` folder already has everything. If you set up a new machine:
 ```bash
 python3 -m venv venv
 venv/bin/pip install -r requirements.txt
+venv/bin/pip install pyglet==1.5.31
 ```
+
+The second line is a separate step on purpose. `nes_py 9.0.1` says it needs
+`pyglet<=1.5.21`, but 1.5.21 does not work on Windows with Python 3.13+, and
+1.5.31 works fine everywhere (tested on Linux too). If pyglet 1.5.31 were in
+`requirements.txt`, pip would refuse to install anything because of the
+version conflict. Installed afterwards, pip only prints a warning, which you
+can ignore.
 
 The versions in `requirements.txt` are the ones we tested with (Python 3.14).
 The important ones:
