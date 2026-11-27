@@ -1,0 +1,100 @@
+# NEAT settings for Mario (library: neat-python 2.0).
+# neat-python 2.0 requires every parameter to be written out explicitly.
+
+[NEAT]
+# We stop on the frame budget in train_neat.py, not on a fitness value.
+fitness_criterion     = max
+fitness_threshold     = 1000000
+no_fitness_termination = True
+pop_size              = 150
+reset_on_extinction   = True
+
+[DefaultGenome]
+# 169 tile inputs -> 7 outputs (one per action, the largest output is pressed)
+num_inputs            = 169
+num_outputs           = 7
+num_hidden            = 0
+feed_forward          = True
+# Start with every input connected to every output and no hidden nodes.
+# (One random connection per output gave ~100 species in the prototype.)
+initial_connection    = full_direct
+
+# How "different" two genomes are, used to split them into species.
+compatibility_disjoint_coefficient = 1.0
+compatibility_weight_coefficient   = 0.5
+
+# Structural mutations (add/remove connections and hidden nodes)
+conn_add_prob         = 0.3
+conn_delete_prob      = 0.2
+node_add_prob         = 0.1
+node_delete_prob      = 0.05
+single_structural_mutation = false
+structural_mutation_surer  = default
+
+# Node activation and aggregation
+activation_default    = tanh
+activation_mutate_rate = 0.0
+activation_options    = tanh
+aggregation_default   = sum
+aggregation_mutate_rate = 0.0
+aggregation_options   = sum
+
+# Node bias
+bias_init_mean        = 0.0
+bias_init_stdev       = 1.0
+bias_init_type        = gaussian
+bias_max_value        = 30.0
+bias_min_value        = -30.0
+bias_mutate_power     = 0.5
+bias_mutate_rate      = 0.7
+bias_replace_rate     = 0.1
+
+# Node response (a multiplier, kept fixed at 1)
+response_init_mean    = 1.0
+response_init_stdev   = 0.0
+response_init_type    = gaussian
+response_max_value    = 30.0
+response_min_value    = -30.0
+response_mutate_power = 0.0
+response_mutate_rate  = 0.0
+response_replace_rate = 0.0
+
+# Only used by recurrent CTRNN networks, unused here
+time_constant_init_mean    = 1.0
+time_constant_init_stdev   = 0.0
+time_constant_init_type    = gaussian
+time_constant_max_value    = 1.0
+time_constant_min_value    = 1.0
+time_constant_mutate_power = 0.0
+time_constant_mutate_rate  = 0.0
+time_constant_replace_rate = 0.0
+
+# Connection weights
+weight_init_mean      = 0.0
+weight_init_stdev     = 1.0
+weight_init_type      = gaussian
+weight_max_value      = 30.0
+weight_min_value      = -30.0
+weight_mutate_power   = 0.5
+weight_mutate_rate    = 0.8
+weight_replace_rate   = 0.1
+
+# Connections can be switched off and on
+enabled_default       = True
+enabled_mutate_rate   = 0.01
+enabled_rate_to_true_add  = 0.0
+enabled_rate_to_false_add = 0.0
+
+[DefaultSpeciesSet]
+# 1.5 gave 4-6 species with pop 150 in the prototype (1.3 -> 20-25, 2.0 -> 1-2)
+compatibility_threshold = 1.5
+
+[DefaultStagnation]
+species_fitness_func = max
+max_stagnation       = 15
+species_elitism      = 2
+
+[DefaultReproduction]
+elitism            = 2
+survival_threshold = 0.2
+min_species_size   = 2
